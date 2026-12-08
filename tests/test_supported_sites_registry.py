@@ -1,6 +1,7 @@
 import unittest
 
 from bot import TelegramShortlinkBot
+from engine import ShortlinkBypassEngine
 from supported_sites import (
     LIVE_BYPASS_HOSTS,
     SUPPORTED_SITES,
@@ -36,6 +37,8 @@ class SupportedSitesRegistryTests(unittest.TestCase):
         self.assertEqual(statuses["gplinks.co"], "live_bypass")
         self.assertEqual(statuses["sfl.gl"], "live_bypass")
         self.assertEqual(statuses["exe.io"], "live_bypass")
+        self.assertEqual(statuses["arolinks.com"], "analysis_only")
+        self.assertEqual(statuses["vplink.in"], "analysis_only")
 
     def test_registry_exports_api_ready_dicts(self):
         data = registry_as_dicts()
@@ -73,8 +76,8 @@ class SupportedSitesRegistryTests(unittest.TestCase):
             "method_summary": "token-tail extraction",
         })
         self.assertEqual(data[1]["hosts"], ["oii.la", "tpi.li"])
-        self.assertEqual(data[-1]["hosts"], ["gplinks.co"])
-        self.assertEqual(data[-1]["solve_time_label"], "±149-150s")
+        self.assertEqual(data[10]["hosts"], ["gplinks.co"])
+        self.assertEqual(data[10]["solve_time_label"], "±149-150s")
 
     def test_status_lines_are_grouped_for_bot_and_api_docs(self):
         rendered = "\n".join(status_lines())
@@ -85,6 +88,21 @@ class SupportedSitesRegistryTests(unittest.TestCase):
         self.assertIn("9. exe.io ±61-72s", rendered)
         self.assertIn("10. xut.io ±97-109s", rendered)
         self.assertIn("11. gplinks.co ±149-150s", rendered)
+        self.assertIn("12. arolinks.com manual", rendered)
+        self.assertIn("13. vplink.in manual", rendered)
+
+    def test_new_domains_are_recognized_without_automated_requests(self):
+        engine = ShortlinkBypassEngine()
+        for url, family in (
+            ("https://arolinks.com/VsrN", "arolinks.com"),
+            ("https://www.arolinks.com/VsrN", "arolinks.com"),
+            ("https://vplink.in/A3KP", "vplink.in"),
+            ("https://sub.vplink.in/A3KP", "vplink.in"),
+        ):
+            with self.subTest(url=url):
+                result = engine.analyze(url)
+                self.assertEqual(result.family, family)
+                self.assertEqual(result.message, "DOMAIN_RECOGNIZED_AUTOMATED_RESOLUTION_NOT_ENABLED")
 
     def test_bot_status_uses_registry_not_hardcoded_old_list(self):
         bot = TelegramShortlinkBot("123:ABC")

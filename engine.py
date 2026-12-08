@@ -97,8 +97,8 @@ class ShortlinkBypassEngine:
         self.session.headers.update(DEFAULT_HEADERS)
 
     def analyze(self, url: str) -> BypassResult:
-        host = urlparse(url).netloc.lower()
         parsed = urlparse(url)
+        host = (parsed.hostname or parsed.netloc).lower()
         if host == "xut.io" or host.endswith(".xut.io"):
             return self._handle_autodime_cwsafelink(url)
         if host == "autodime.com" and parsed.path.startswith("/cwsafelinkphp/go.php"):
@@ -125,6 +125,24 @@ class ShortlinkBypassEngine:
             return self._handle_lnbz(url)
         if host == "exe.io" or host.endswith(".exe.io") or host == "exeygo.com" or host.endswith(".exeygo.com"):
             return self._handle_exe(url)
+        if host == "arolinks.com" or host.endswith(".arolinks.com"):
+            return BypassResult(
+                status=0,
+                input_url=url,
+                family="arolinks.com",
+                message="DOMAIN_RECOGNIZED_AUTOMATED_RESOLUTION_NOT_ENABLED",
+                blockers=["Arolinks published terms prohibit automated bot traffic. Open this link manually unless the operator authorizes an integration."],
+                notes=["Domain detection succeeded; no network request was made."],
+            )
+        if host == "vplink.in" or host.endswith(".vplink.in"):
+            return BypassResult(
+                status=0,
+                input_url=url,
+                family="vplink.in",
+                message="DOMAIN_RECOGNIZED_AUTOMATED_RESOLUTION_NOT_ENABLED",
+                blockers=["VPLINK published terms prohibit automated bot traffic. Open this link manually unless the operator authorizes an integration."],
+                notes=["Domain detection succeeded; no network request was made."],
+            )
         return BypassResult(
             status=0,
             input_url=url,

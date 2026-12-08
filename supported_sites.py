@@ -222,6 +222,32 @@ SUPPORTED_SITES: tuple[SupportedSite, ...] = (
         notes=("Direct VPS egress is Cloudflare-blocked, so this handler falls back to the local WARP proxy at 127.0.0.1:40000.",),
     ),
     SupportedSite(
+        host="arolinks.com",
+        family="arolinks.com",
+        status="analysis_only",
+        handler=None,
+        command_alias="arolinks",
+        sample_url="https://arolinks.com/VsrN",
+        method_summary="Domain recognition only; automated visits/advertisement skipping are not enabled.",
+        solve_time_label="manual",
+        proof="Domain and service identity confirmed from the supplied sample and the site's published terms; no authorized resolver API for destination lookup was verified.",
+        blockers=("Arolinks terms prohibit fake or automated traffic, including bots, VPNs, and proxies; use the link manually unless the operator authorizes an integration.",),
+        notes=("Recognized by the bot so it is not reported as an unknown/unsupported family. No automatic request is made.",),
+    ),
+    SupportedSite(
+        host="vplink.in",
+        family="vplink.in",
+        status="analysis_only",
+        handler=None,
+        command_alias="vplink",
+        sample_url="https://vplink.in/A3KP",
+        method_summary="Domain recognition only; automated visits/advertisement skipping are not enabled.",
+        solve_time_label="manual",
+        proof="Domain and service identity confirmed from the supplied sample and the site's published terms; no authorized resolver API for destination lookup was verified.",
+        blockers=("VPLINK terms prohibit fake or automated traffic, including bots, VPNs, and proxies; use the link manually unless the operator authorizes an integration.",),
+        notes=("Recognized by the bot so it is not reported as an unknown/unsupported family. No automatic request is made.",),
+    ),
+    SupportedSite(
         host="exe.io",
         family="exe.io",
         status="live_bypass",
@@ -269,6 +295,8 @@ SUPPORTED_SITE_DISPLAY_GROUPS: tuple[SupportedSiteDisplayGroup, ...] = (
     SupportedSiteDisplayGroup(9, ("exe.io",), "±61-72s", "HTTP Exeygo chain + Turnstile solver"),
     SupportedSiteDisplayGroup(10, ("xut.io",), "±97-109s", "browser IconCaptcha + gamescrate + final href"),
     SupportedSiteDisplayGroup(11, ("gplinks.co",), "±149-150s", "browser PowerGam ledger + Turnstile callback"),
+    SupportedSiteDisplayGroup(12, ("arolinks.com",), "manual", "recognized; no automated resolver"),
+    SupportedSiteDisplayGroup(13, ("vplink.in",), "manual", "recognized; no automated resolver"),
 )
 
 

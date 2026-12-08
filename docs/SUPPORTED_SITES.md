@@ -28,6 +28,8 @@ This document mirrors `supported_sites.py`, which is the canonical machine-reada
 | `gplinks.co` | `live_bypass` | `gplinks` | `_handle_gplinks` | `https://gplinks.co/YVTC` | `http://tesskibidixxx.com` | HTTP-core lane is default-on with Turnstile prewarm before browser fallback; latest proven final URL still came through the PowerGam browser lane and final Turnstile callback. |
 | `sfl.gl` | `live_bypass` | `sfl` | `_handle_sfl` | `https://sfl.gl/18PZXXI9` | `https://google.com` | WARP proxy fallback reaches SafelinkU API flow and returns the expected final target. |
 | `exe.io` | `live_bypass` | `exe` | `_handle_exe` | `https://exe.io/vkRI1` | `https://google.com` | Live engine recheck on 2026-04-28 returned the final URL after Turnstile solve and go-link submit. |
+| `arolinks.com` | `analysis_only` | `arolinks` | none | `https://arolinks.com/VsrN` | manual | Recognized only; published terms prohibit automated bot traffic, and no authorized destination-resolver API was verified. |
+| `vplink.in` | `analysis_only` | `vplink` | none | `https://vplink.in/A3KP` | manual | Recognized only; published terms prohibit automated bot traffic, and no authorized destination-resolver API was verified. |
 
 ## Supported timing display
 
@@ -44,6 +46,8 @@ This document mirrors `supported_sites.py`, which is the canonical machine-reada
 9. `cuty.io` `±72s`
 10. `xut.io` `±97-109s`
 11. `gplinks.co` `±149-150s`
+12. `arolinks.com` `manual` (recognized only)
+13. `vplink.in` `manual` (recognized only)
 
 Each individual registry entry also exposes `method_summary`, `solve_time_label`, `solve_time_seconds_min`, and `solve_time_seconds_max` for API consumers. The grouped display list is exposed through `supported_sites.display_groups_as_dicts()`.
 
